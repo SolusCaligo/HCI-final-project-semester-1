@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BINUS @Senayan Clubs — Find Your Fit</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="mx-skip" href="#mx-content">Skip to content</a>
+  <header class="site-header ap-top">
+    <button type="button" class="ap-back" id="ap-back" aria-label="Back to home" hidden>←</button>
+    <a href="#home" class="ap-brand" aria-label="BINUS @Senayan Clubs home"><span class="ap-logo" aria-hidden="true">B</span><span>BINUS @Senayan Clubs</span></a>
+    <span class="ap-title" id="page-title" hidden>Clubs</span>
+    <div class="nav-utilities">
+      <button type="button" id="theme-toggle-btn" class="icon-circle-btn" aria-label="Toggle light or dark mode" title="Toggle theme">
+        <span class="theme-icon">☀️</span>
+      </button>
+      <button type="button" id="open-profile-btn" class="profile-pill-btn" aria-label="View student profile">
+        <span class="profile-mini-avatar" id="nav-profile-initials">JS</span>
+        <span class="profile-mini-label" id="nav-profile-name">John</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="mx-content" class="main-content" tabindex="-1">
+    <section class="view" id="view-home" aria-label="Home"></section>
+    <section class="view" id="view-clubs" aria-label="Clubs" hidden>
+      <div class="ap-tabs" role="tablist" aria-label="Club lists">
+        <button type="button" role="tab" id="t-mine" data-pane="mine" aria-selected="false">My Clubs</button>
+        <button type="button" role="tab" id="t-saved" data-pane="saved" aria-selected="false">Saved (0)</button>
+        <button type="button" role="tab" id="t-browse" data-pane="browse" aria-selected="true">Browse All Clubs</button>
+      </div>
+      <div id="pane-mine" role="tabpanel" aria-labelledby="t-mine" hidden></div>
+      <div id="pane-saved" role="tabpanel" aria-labelledby="t-saved" hidden></div>
+      <div id="pane-browse" role="tabpanel" aria-labelledby="t-browse">
+      <!-- Editorial Hero -->
+      <section class="hero-block">
+        <div class="hero-kicker">BINUS @Senayan · Campus Life Directory</div>
+        <h1>Find a club that fits you at BINUS @Senayan</h1>
+        <p class="subtitle">
+          Honest answers from real BINUSIANS, not just the pitch.
+          <span class="shortcut-hint">Tip: Press <kbd>/</kbd> to search</span>
+        </p>
+
+        <!-- Search & Filter Controls -->
+        <div class="toolbar">
+          <div class="search-wrapper">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              type="search"
+              id="club-search"
+              class="search-input"
+              placeholder="Search club name, faculty, or activity at Senayan..."
+              aria-label="Search clubs"
+            />
+            <div id="search-history-dropdown" class="search-history-dropdown" hidden>
+              <div class="history-header">
+                <span>Recent searches</span>
+                <button type="button" id="clear-history">Clear</button>
+              </div>
+              <div id="history-list" class="history-list"></div>
+            </div>
+          </div>
+
+          <div class="filter-group" role="group" aria-label="Filter clubs by vibe">
+            <button type="button" class="filter-chip active" data-filter="all">All Vibes</button>
+            <button type="button" class="filter-chip" data-filter="chill">Chill</button>
+            <button type="button" class="filter-chip" data-filter="competitive">Competitive</button>
+          </div>
+
+          <div class="filter-extra">
+            <label for="filter-hours">Time per week</label>
+            <select id="filter-hours"><option value="any">Any</option><option value="3">Up to 3 hours</option><option value="4">Up to 4 hours</option><option value="5">Up to 5 hours</option></select>
+            <label for="filter-status">Status</label>
+            <select id="filter-status"><option value="any">Any</option><option value="Open to join">Open to join</option><option value="Application needed">Application needed</option></select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live System Status Banner -->
+      <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden>
+        <span id="status-text"></span>
+        <div class="status-actions">
+          <button type="button" id="undo-btn" class="undo-btn" hidden>↺ Undo</button>
+          <button type="button" id="dismiss-status" class="dismiss-btn" aria-label="Dismiss message">✕</button>
+        </div>
+      </div>
+
+      <!-- Organizations Feed -->
+      <section id="club-feed" class="clubs-section" aria-labelledby="clubs-heading">
+        <div class="section-header">
+          <h2 id="clubs-heading" class="section-heading">Featured Organizations at Senayan</h2>
+          <span id="results-count" class="results-count" aria-live="polite">Showing 12 organizations</span>
+        </div>
+
+        <div class="card-list" id="card-list">
+          <!-- 1. HIMSISFO -->
+          <article class="club-card" data-id="himsisfo" data-club="Himpunan Mahasiswa Sistem Informasi (HIMSISFO)" data-vibe="competitive" tabindex="0">
+            <div class="club-avatar visual-pic pic-himsisfo" aria-hidden="true">📊</div>
+            <div class="card-details">
+              <div class="title-row">
+                <strong class="club-title">HIMSISFO (Senayan)</strong>
+                <span class="badge badge-open">Open to join</span>
+                <span class="vibe-tag vibe-competitive">Competitive</span>
+              </div>
+              <span class="club-meta">School of Information Systems · Academic & Soft Skills</span>
+              <div class="region-tags"><span class="region-label">Campus:</span><span class="region-pill">BINUS @Senayan</span></div>
+              <p class="club-quote">"Mengembangkan hard skills dan soft skills manajemen sistem informasi."</p>
+            </div>
+            <div class="card-action-group">
+              <button type="button" class="btn-secondary-outline card-details-btn">View Details</button>
+              <button type="button" class="card-cta btn-primary" data-action="Join">Join Club →</button>
+            </div>
+          </article>
+
+          <!-- 2. HIMDKV -->
+          <article class="club-card" data-id="himdkv" data-club="Himpunan Mahasiswa Desain Komunikasi Visual (HIMDKV)" data-vibe="chill" tabindex="0">
+            <div class="club-avatar visual-pic pic-himdkv" aria-hidden="true">🎨</div>
+            <div class="card-details">
+              <div class="title-row">
+                <strong class="club-title">HIMDKV (Senayan)</strong>
+                <span class="badge badge-open">Open to join</span>
+                <span class="vibe-tag vibe-chill">Chill</span>
+              </div>
+              <span class="club-meta">School of Design · Creative & Visual Arts</span>
+              <div class="region-tags"><span class="region-label">Campus:</span><span class="region-pill">BINUS @Senayan</span></div>
+              <p class="club-quote">"Wadah kreativitas desain dan portofolio visual mahasiswa."</p>
+            </div>
+            <div class="card-action-group">
+              <button type="button" class="btn-secondary-outline card-details-btn">View Details</button>
+              <button type="button" class="card-cta btn-primary" data-action="Join">Join Club →</button>
+            </div>
+          </article>
+
+          <!-- 3. HIMME -->
+          <article class="club-card" data-id="himme" data-club="Himpunan Mahasiswa Bisnis Manajemen (HIMME)" data-vibe="competitive" tabindex="0">
+            <div class="club-avatar visual-pic pic-himme" aria-hidden="true">💼</div>
+            <div class="card-details">
+              <div class="title-row">
+                <strong class="club-title">HIMME (Senayan)</strong>
+                <span class="badge badge-open">Open to join</span>
+                <span class="vibe-tag vibe-competitive">Competitive</span>
+              </div>
+              <span class="club-meta">BINUS Business School · Leadership & Business</span>
+              <div class="region-tags"><span class="region-label">Campus:</span><span class="region-pill">BINUS @Senayan</span></div>
+              <p class="club-quote">"Membangun jejaring bisnis dan kepemimpinan masa depan."</p>
+            </div>
+            <div class="card-action-group">
+              <button type="button" class="btn-secondary-outline card-details-btn">View Details</button>
+              <button type="button" class="card-cta btn-primary" data-action="Join">Join Club →</button>
+            </div>
+          </article>
+
+          <!-- 4. HIMA -->
+          <article class="club-card" data-id="hima" data-club="Himpunan Mahasiswa Akuntansi (HIMA)" data-vibe="competitive" tabindex="0">
+            <div class="club-avatar visual-pic pic-hima" aria-hidden="true">📈</div>
+            <div class="card-details">
+              <div class="title-row">
+                <strong class="club-title">HIMA (Senayan)</strong>
+                <span class="badge badge-open">Open to join</span>
+                <span class="vibe-tag vibe-competitive">Competitive</span>
+              </div>
+              <span class="club-meta">School of Accounting · Financial Literacy</span>
+              <div class="region-tags"><span class="region-label">Campus:</span><span class="region-pill">BINUS @Senayan</span></div>
+              <p class="club-quote">"Komunitas profesional bidang akuntansi dan keuangan."</p>
+            </div>
+            <div class="card-action-group">
+              <button type="button" class="btn-secondary-outline card-details-btn">View Details</button>
+              <button type="button" class="card-cta btn-primary" data-action="Join">Join Club →</button>
+            </div>
+          </article>
+
+          <!-- 5. KMK -->
+          <article class="club-card" data-id="kmk" data-club="Keluarga Mahasiswa Katolik (KMK)" data-vibe="chill" tabindex="0">
+            <div class="club-avatar visual-pic pic-kmk" aria-hidden="true">🕊️</div>
+            <div class="card-details">
+              <div class="title-row">
+                <strong class="club-title">KMK (Senayan)</strong>
+                <span class="badge badge-open">Open to join</span>
+                <span class="vibe-tag vibe-chill">Chill</span>
+              </div>
+              <span class="club-meta">Religion and Society · Spiritual & Social</span>
+              <div class="region-tags"><span class="region-label">Campus:</span><span class="region-pill">BINUS @Senayan</span></div>
+              <p class="club-quote">"Kebersamaan rohani dan kegiatan sosial mahasiswa Katolik."</p>
+            </div>
+            <div class="card-action-group">
+              <button type="button" class="btn-secondary-outline card-details-btn">View Details</button>
+              <button type="button" class="card-cta btn-primary" data-action="Join">Join Club →</button>
+            </div>
+          </article>
+
+          <!-- 6. MT Al Khawarizmi -->
+          <article class="club-card" data-id="alkhawarizmi" data-club="Majelis Ta’lim (MT) Al Khawarizmi" data-vibe="chill" tabindex="0">
+            <div class="club-avatar visual-pic pic-mt" aria-hidden="true">🌙</div>
+            <div class="card-details">
+              <div class="title-row">
+                <strong class="club-title">MT Al Khawarizmi (Senayan)</strong>
+                <span class="badge badge-open">Open to join</span>
+                <span class="vibe-tag vibe-chill">Chill</span>
+              </div>
+              <span class="club-meta">Religion and Society · Islamic Values</span>
+              <div class="region-tags"><span class="region-label">Campus:</span><span class="region-pill">BINUS @Senayan</span></div>
+              <p class="club-quote">"Silaturahmi dan penguatan nilai keislaman di kampus."</p>
+            </div>
+            <div class="card-action-group">
+              <button type="button" class="btn-secondary-outline card-details-btn">View Details</button>
+              <button type="button" class="card-cta btn-primary" data-action="Join">Join Club →</button>
+            </div>
+          </article>
+
+          <!-- 7. PO -->
+          <article class="club-card" data-id="po" data-club="Persekutuan Oikumene (PO)" data-vibe="chill" tabindex="0">
+            <div class="club-avatar visual-pic pic-po" aria-hidden="true">✝️</div>
+            <div class="card-details">
+              <div class="title-row">
+                <strong class="club-title">Persekutuan Oikumene / PO (Senayan)</strong>
+                <span class="badge badge-open">Open to join</span>
+                <span class="vibe-tag vibe-chill">Chill</span>
+              </div>
+              <span class="club-meta">Religion and Society · Christian Fellowship</span>
+              <div class="region-tags"><span class="region-label">Campus:</span><span class="region-pill">BINUS @Senayan</span></div>
+              <p class="club-quote">"Wadah persekutuan dan pembinaan iman Kristen."</p>
+            </div>
+            <div class="card-action-group">
+              <button type="button" class="btn-secondary-outline card-details-btn">View Details</button>
+              <button type="button" class="card-cta btn-primary" data-action="Join">Join Club →</button>
+            </div>
+          </article>
+
+          <!-- 8. TFI SC -->
+          <article class="club-card" data-id="tfisc" data-club="TFI Student Community (TFI SC)" data-vibe="chill" tabindex="0">
+            <div class="club-avatar visual-pic pic-tfi" aria-hidden="true">🤝</div>
+            <div class="card-details">
+              <div class="title-row">
+                <strong class="club-title">TFI Student Community (Senayan)</strong>
+                <span class="badge badge-open">Open to join</span>
+                <span class="vibe-tag vibe-chill">Chill</span>
+              </div>
+              <span class="club-meta">Social Community · Volunteer & Teach For Indonesia</span>
+              <div class="region-tags"><span class="region-label">Campus:</span><span class="region-pill">BINUS @Senayan</span></div>
+              <p class="club-quote">"Bergerak bersama dalam kegiatan sosial dan pemberdayaan masyarakat."</p>
+            </div>
+            <div class="card-action-group">
+              <button type="button" class="btn-secondary-outline card-details-btn">View Details</button>
+              <button type="button" class="card-cta btn-primary" data-action="Join">Join Club →</button>
+            </div>
+          </article>
+
+          <!-- 9. BNEC -->
+          <article class="club-card" data-id="bnec" data-club="BINUS English Club (BNEC)" data-vibe="competitive" tabindex="0">
+            <div class="club-avatar visual-pic pic-bnec" aria-hidden="true">🎙️</div>
+            <div class="card-details">
+              <div class="title-row">
+                <strong class="club-title">BINUS English Club / BNEC (Senayan)</strong>
+                <span class="badge badge-apply">Application needed</span>
+                <span class="vibe-tag vibe-competitive">Competitive</span>
+              </div>
+              <span class="club-meta">Reasoning and Knowledge · Public Speaking & Debate</span>
+              <div class="region-tags"><span class="region-label">Campus:</span><span class="region-pill">BINUS @Senayan</span></div>
+              <p class="club-quote">"Meningkatkan kemampuan bahasa Inggris dan kompetisi debat."</p>
+            </div>
+            <div class="card-action-group">
+              <button type="button" class="btn-secondary-outline card-details-btn">View Details</button>
+              <button type="button" class="card-cta btn-secondary" data-action="Apply">Apply Now →</button>
+            </div>
+          </article>
+
+          <!-- 10. Band -->
+          <article class="club-card" data-id="band" data-club="Band" data-vibe="chill" tabindex="0">
+            <div class="club-avatar visual-pic pic-band" aria-hidden="true">🎸</div>
+            <div class="card-details">
+              <div class="title-row">
+                <strong class="club-title">Band (Senayan)</strong>
+                <span class="badge badge-open">Open to join</span>
+                <span class="vibe-tag vibe-chill">Chill</span>
+              </div>
+              <span class="club-meta">Arts and Information Media · Music Performance</span>
+              <div class="region-tags"><span class="region-label">Campus:</span><span class="region-pill">BINUS @Senayan</span></div>
+              <p class="club-quote">"Menyalurkan bakat bermusik dan tampil di berbagai acara kampus."</p>
+            </div>
+            <div class="card-action-group">
+              <button type="button" class="btn-secondary-outline card-details-btn">View Details</button>
+              <button type="button" class="card-cta btn-primary" data-action="Join">Join Club →</button>
+            </div>
+          </article>
+
+          <!-- 11. STAMANARA -->
+          <article class="club-card" data-id="stamanara" data-club="Seni Tari Mahasiswa Bina Nusantara (STAMANARA)" data-vibe="chill" tabindex="0">
+            <div class="club-avatar visual-pic pic-dance" aria-hidden="true">💃</div>
+            <div class="card-details">
+              <div class="title-row">
+                <strong class="club-title">STAMANARA (Senayan)</strong>
+                <span class="badge badge-open">Open to join</span>
+                <span class="vibe-tag vibe-chill">Chill</span>
+              </div>
+              <span class="club-meta">Arts and Information Media · Modern & Traditional Dance</span>
+              <div class="region-tags"><span class="region-label">Campus:</span><span class="region-pill">BINUS @Senayan</span></div>
+              <p class="club-quote">"Wadah ekspresi seni tari tradisional maupun modern."</p>
+            </div>
+            <div class="card-action-group">
+              <button type="button" class="btn-secondary-outline card-details-btn">View Details</button>
+              <button type="button" class="card-cta btn-primary" data-action="Join">Join Club →</button>
+            </div>
+          </article>
+
+          <!-- 12. MCB -->
+          <article class="club-card" data-id="mcb" data-club="Modeling Club BINUS (MCB)" data-vibe="chill" tabindex="0">
+            <div class="club-avatar visual-pic pic-mcb" aria-hidden="true">✨</div>
+            <div class="card-details">
+              <div class="title-row">
+                <strong class="club-title">Modeling Club BINUS / MCB (Senayan)</strong>
+                <span class="badge badge-open">Open to join</span>
+                <span class="vibe-tag vibe-chill">Chill</span>
+              </div>
+              <span class="club-meta">Arts and Information Media · Catwalk & Grooming</span>
+              <div class="region-tags"><span class="region-label">Campus:</span><span class="region-pill">BINUS @Senayan</span></div>
+              <p class="club-quote">"Mengembangkan rasa percaya diri, public speaking, dan dunia modelling."</p>
+            </div>
+            <div class="card-action-group">
+              <button type="button" class="btn-secondary-outline card-details-btn">View Details</button>
+              <button type="button" class="card-cta btn-primary" data-action="Join">Join Club →</button>
+            </div>
+          </article>
+        </div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <p>No organizations match your current search or filter at BINUS @Senayan.</p>
+          <button type="button" id="reset-filters" class="btn-secondary-outline">Reset Filters & Search</button>
+        </div>
+      </section>
+      </div>
+    </section>
+    <section class="view" id="view-events" aria-label="Events" hidden></section>
+    <section class="view" id="view-start" aria-label="Start a club" hidden></section>
+    <section class="view" id="view-list" aria-label="List a club" hidden></section>
+    <section class="view" id="view-officer" aria-label="Officer portal" hidden></section>
+    <section class="view" id="view-faq" aria-label="FAQ" hidden></section>
+  </main>
+
+  <nav class="ap-bottom" aria-label="Main">
+    <a href="#home" data-nav="home"><span class="ic" aria-hidden="true">🏠</span>Home</a>
+    <a href="#clubs" data-nav="clubs" data-search><span class="ic" aria-hidden="true">🔍</span>Search</a>
+    <a href="#start" data-nav="start"><span class="ic" aria-hidden="true">➕</span>Quick Add</a>
+    <a href="#officer" data-nav="officer"><span class="ic" aria-hidden="true">📥</span>Inbox<span class="ap-badge" id="nav-badge" hidden></span></a>
+    <button type="button" data-profile><span class="ic" aria-hidden="true">👤</span>Me</button>
+  </nav>
+
+  <!-- STUDENT PROFILE MODAL -->
+  <div id="profile-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="profile-title" hidden>
+    <div class="modal-box modal-wide">
+      <div class="modal-header">
+        <div>
+          <h3 id="profile-title">Student Profile & Portfolio</h3>
+          <span class="modal-subtitle">BINUS @Senayan Member Portal</span>
+        </div>
+        <button type="button" id="close-profile-modal" class="dismiss-btn" aria-label="Close profile">✕</button>
+      </div>
+
+      <div class="profile-card-content">
+        <div class="profile-header-info">
+          <div class="profile-avatar-container">
+            <div class="profile-avatar-circle" id="profile-avatar-box">
+              <span id="profile-avatar-initials">JS</span>
+              <img id="profile-avatar-img" src="" alt="Avatar" style="display:none;" />
+            </div>
+            <label for="avatar-file-input" class="avatar-upload-btn" title="Change Profile Picture">📷 Change Photo</label>
+            <input type="file" id="avatar-file-input" accept="image/*" style="display: none;" />
+          </div>
+
+          <div class="profile-names">
+            <h4 id="display-student-name">John Student</h4>
+            <p id="display-student-email" class="profile-email-tag">john.student@binus.ac.id</p>
+            <div class="profile-badges-row">
+              <span class="region-pill" id="display-student-major">Computer Science</span>
+              <span class="region-pill batch-pill" id="display-student-batch">Binusian 2029</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-edit-toggle-row">
+          <button type="button" id="toggle-edit-profile-btn" class="btn-secondary-outline">✎ Edit Profile</button>
+        </div>
+
+        <div id="profile-edit-form-box" class="profile-edit-form-box" hidden>
+          <div class="form-group">
+            <label for="edit-name">Full Name</label>
+            <input type="text" id="edit-name" />
+          </div>
+          <div class="form-group">
+            <label for="edit-bio">Bio / Personal Intro</label>
+            <textarea id="edit-bio" rows="2"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="edit-skills">Skills & Interests (Comma separated)</label>
+            <input type="text" id="edit-skills" placeholder="e.g. UI/UX Design, Coding, Public Speaking" />
+          </div>
+          <div class="profile-edit-actions">
+            <button type="button" id="save-profile-btn" class="card-cta btn-primary">Save Changes</button>
+            <button type="button" id="cancel-edit-profile-btn" class="btn-secondary-outline">Cancel</button>
+          </div>
+        </div>
+
+        <div class="info-block" id="view-bio-block">
+          <h5>Bio / Personal Intro</h5>
+          <p id="display-student-bio" class="profile-bio-text">Freshman at BINUS @Senayan looking forward to building tech projects, joining active campus organizations, and meeting new friends!</p>
+        </div>
+
+        <div class="info-block" id="view-skills-block">
+          <h5>Skills & Interests</h5>
+          <div class="skills-tags-row" id="display-student-skills">
+            <span class="skill-tag">UI/UX Design</span>
+            <span class="skill-tag">Public Speaking</span>
+            <span class="skill-tag">Coding</span>
+            <span class="skill-tag">Event Planning</span>
+          </div>
+        </div>
+
+        <div class="info-block">
+          <h5>My Joined Clubs & Roles</h5>
+          <div id="display-joined-clubs-list" class="joined-clubs-container">
+            <p class="mutated-text">You haven't joined any clubs yet. Explore and join a club to see it here!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="close-profile-footer" class="card-cta btn-primary">Close Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLENDED CLUB DETAIL SHEET (Responsive Desktop Split + Mobile Bottom Sheet) -->
+  <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>
+    <div class="modal-box modal-sheet">
+      <!-- Fixed Top Identity Header -->
+      <div class="sheet-header">
+        <div class="sheet-identity">
+          <div id="detail-avatar-badge" class="sheet-avatar visual-pic pic-himsisfo" aria-hidden="true">📊</div>
+          <div class="sheet-title-wrap">
+            <div class="sheet-title-line">
+              <h3 id="detail-title">Organization Name</h3>
+              <span id="detail-status-badge" class="badge badge-open">Open to join</span>
+            </div>
+            <span id="detail-tagline" class="modal-subtitle"></span>
+          </div>
+        </div>
+        <button type="button" id="close-detail-modal" class="dismiss-btn" aria-label="Close details">✕</button>
+      </div>
+
+      <!-- Unified Scrollable Body (Prevents mobile tab squishing!) -->
+      <div class="sheet-body" id="sheet-scroll-container">
+        <!-- Recognition Bar: 4 Key Facts At-a-Glance -->
+        <div class="quick-facts-bar" aria-label="Organization quick facts">
+          <div class="fact-item">
+            <span class="fact-label">Weekly Time</span>
+            <strong id="detail-fact-hours">2–4 hrs / week</strong>
+          </div>
+          <div class="fact-item">
+            <span class="fact-label">Experience</span>
+            <strong id="detail-fact-level">Beginner Friendly</strong>
+          </div>
+          <div class="fact-item">
+            <span class="fact-label">Campus Benefit</span>
+            <strong id="detail-fact-sat">Official SAT Points</strong>
+          </div>
+          <div class="fact-item">
+            <span class="fact-label">Location</span>
+            <strong>BINUS @Senayan</strong>
+          </div>
+        </div>
+
+        <!-- Sticky Sub-Navigation Tabs -->
+        <div class="modal-tabs sheet-tabs" role="tablist">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-overview">Overview &amp; Roles</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-events">Activities &amp; Events</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-qa">How to Join &amp; FAQ</button>
+        </div>
+
+        <div class="sheet-tab-content">
+          <div id="tab-overview" class="tab-panel active" role="tabpanel">
+            <div class="overview-split">
+              <div class="overview-main">
+                <div class="sheet-section">
+                  <h4>Tentang Organisasi (What They Do)</h4>
+                  <p id="detail-description" class="sheet-prose"></p>
+                </div>
+
+                <div class="sheet-section">
+                  <h4>Role Breakdowns &amp; Weekly Tasks</h4>
+                  <div id="detail-roles-list" class="roles-list"></div>
+                </div>
+              </div>
+
+              <aside class="overview-aside">
+                <div class="video-player-box" id="detail-video-box"></div>
+
+                <div class="member-story-card">
+                  <div class="story-header">
+                    <span class="story-badge">💬 Member Story</span>
+                    <span id="detail-story-author" class="story-author"></span>
+                  </div>
+                  <blockquote id="detail-story-quote" class="story-quote"></blockquote>
+                </div>
+              </aside>
+            </div>
+          </div>
+
+          <div id="tab-events" class="tab-panel" role="tabpanel" hidden>
+            <div class="sheet-section">
+              <h4>Daftar Kegiatan &amp; Program Kerja</h4>
+              <div id="detail-events-list" class="events-timeline"></div>
+            </div>
+
+            <div id="event-showcase-panel" class="event-showcase-panel" hidden>
+              <div class="event-showcase-header">
+                <div>
+                  <span class="story-badge">📌 Event Information</span>
+                  <h4 id="showcase-event-title">Event Title</h4>
+                  <span id="showcase-event-meta" class="modal-subtitle"></span>
+                </div>
+                <button type="button" id="close-event-showcase" class="btn-secondary-outline small-btn">
+                  Hide Details
+                </button>
+              </div>
+
+              <p id="showcase-event-summary" class="sheet-prose"></p>
+
+              <div class="event-media-grid">
+                <div class="event-video-card">
+                  <div class="media-label-row">
+                    <strong>🎬 Short Event Recap Video</strong>
+                    <span id="showcase-video-caption" class="fact-label"></span>
+                  </div>
+                  <div id="showcase-video-container" class="video-player-box"></div>
+                </div>
+
+                <div class="event-photos-card">
+                  <div class="media-label-row">
+                    <strong>🖼️ Event Photos</strong>
+                    <span class="fact-label">Click thumbnail to preview</span>
+                  </div>
+                  <div id="showcase-photo-stage" class="photo-stage"></div>
+                  <div id="showcase-photo-thumbs" class="photo-thumbs-row"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="tab-qa" class="tab-panel" role="tabpanel" hidden>
+            <div class="qa-split">
+              <div class="sheet-section">
+                <h4>Cara Bergabung (Step-by-Step)</h4>
+                <ol id="detail-instructions" class="step-timeline"></ol>
+              </div>
+              <div class="sheet-section">
+                <h4>FAQ / Tanya Jawab Anggota</h4>
+                <div id="detail-qa-list" class="qa-accordion"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fixed Bottom Action Footer -->
+      <div class="sheet-footer">
+        <button type="button" id="detail-close-footer" class="btn-secondary-outline">Close</button>
+        <div class="footer-right-actions">
+          <button type="button" id="open-contact-modal-btn" class="btn-secondary-outline">💬 Contact &amp; Socials</button>
+          <button type="button" id="detail-proceed-join" class="card-cta btn-primary">Join Club →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT & SOCIAL MEDIA POP-OUT MODAL -->
+  <div id="contact-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" hidden>
+    <div class="modal-box modal-large">
+      <div class="modal-header">
+        <div>
+          <h3 id="contact-modal-title">Contact & Social Media</h3>
+          <span id="contact-modal-subtitle" class="modal-subtitle"></span>
+        </div>
+        <button type="button" id="close-contact-modal" class="dismiss-btn" aria-label="Close contact modal">✕</button>
+      </div>
+
+      <p class="modal-desc">Connect with the club officers via social channels or chat directly on the right:</p>
+
+      <div class="contact-split-layout">
+        <div class="contact-left-col">
+          <h4 class="contact-col-heading">Social Media & Direct Apps</h4>
+          <div id="contact-apps-grid" class="contact-apps-grid"></div>
+        </div>
+
+        <div class="contact-right-col">
+          <h4 class="contact-col-heading">Student Support Office</h4>
+          <div class="office-info-card">
+            <p><strong>SSO Senayan Campus</strong></p>
+            <p class="office-email">📧 SSO.senayan@binus.edu</p>
+            <span class="office-note">Subject: “Organisasi Kemahasiswaan”</span>
+          </div>
+
+          <div class="chat-history-box" aria-live="polite">
+            <div class="chat-history-header">
+              <span class="chat-live-indicator"><span class="online-dot"></span> Officer Chat & History</span>
+              <button type="button" id="clear-chat-history" class="clear-chat-btn">Clear</button>
+            </div>
+            <div id="chat-history-list" class="chat-history-list"></div>
+
+            <div class="quick-prompts-row" data-target="modal">
+              <button type="button" class="prompt-pill" data-prompt="Bagaimana cara daftar dan syarat gabung?">Cara daftar?</button>
+              <button type="button" class="prompt-pill" data-prompt="Kapan jadwal kumpul rutin di Senayan?">Jadwal kumpul?</button>
+              <button type="button" class="prompt-pill" data-prompt="Apakah aktif di sini mendapat poin SAT?">Poin SAT?</button>
+            </div>
+
+            <div class="contact-input-row">
+              <input type="text" id="quick-question-input" placeholder="Tulis pertanyaan ke pengurus..." />
+              <button type="button" id="send-quick-msg" class="btn-primary small-btn">Kirim</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer space-between">
+        <button type="button" id="back-to-detail-btn" class="btn-secondary-outline">← Back to Club Info</button>
+        <button type="button" id="close-contact-footer" class="btn-secondary-outline">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REGISTRATION MODAL -->
+  <div id="action-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">Join Organization</h3>
+        <button type="button" id="close-modal" class="dismiss-btn" aria-label="Close modal">✕</button>
+      </div>
+      <p id="modal-desc" class="modal-desc">Pendaftaran khusus mahasiswa kampus BINUS @Senayan. Use letters/words for Name & Major; digits only for Phone & NIM.</p>
+
+      <form id="modal-form" class="modal-form" novalidate>
+        <div class="form-group">
+          <label for="student-name">Full Name (Letters/Words only)</label>
+          <input type="text" id="student-name" placeholder="e.g., John Doe" required />
+          <span class="inline-error" id="err-name" hidden>Name must be at least 3 letters (numbers-only is not allowed).</span>
+        </div>
+
+        <div class="form-group">
+          <label for="student-email">BINUS Email</label>
+          <input type="email" id="student-email" placeholder="e.g., john.doe@binus.ac.id" required />
+          <span class="inline-error" id="err-email" hidden>Must end with @binus.ac.id or @binus.edu.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="student-major">Major / Jurusan (Letters/Words only)</label>
+          <input type="text" id="student-major" placeholder="e.g., Computer Science" required />
+          <span class="inline-error" id="err-major" hidden>Major must be at least 2 letters (numbers-only is not allowed).</span>
+        </div>
+
+        <div class="form-group">
+          <label for="student-phone">Phone Number / WhatsApp (Digits only)</label>
+          <input type="tel" id="student-phone" placeholder="e.g., 081234567890" required />
+          <span class="inline-error" id="err-phone" hidden>Phone number must contain 10–15 digits only.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="student-nim">BINUSIAN ID / NIM (8–10 Digits only)</label>
+          <input type="text" id="student-nim" placeholder="e.g., 2702123456" required maxlength="10" />
+          <span class="inline-error" id="err-nim" hidden>NIM must contain 8–10 digits only (letters are not allowed).</span>
+        </div>
+
+        <label for="modal-region">Campus Location</label>
+        <input type="text" id="modal-region" value="BINUS @Senayan" readonly />
+
+        <div class="modal-footer space-between">
+          <button type="button" id="cancel-modal" class="btn-secondary-outline">← Back</button>
+          <button type="submit" id="confirm-submit" class="card-cta btn-primary" disabled>Confirm Registration</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ERROR / TRY AGAIN MODAL -->
+  <div id="error-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="error-title" hidden>
+    <div class="modal-box text-center error-modal-box">
+      <div class="error-icon-badge" aria-hidden="true">⚠️</div>
+      <h3 id="error-title">Registration Not Submitted — Input Error</h3>
+      <p id="error-desc" class="modal-desc">Some fields did not follow the required format. Please review and try again.</p>
+      <ul id="error-reasons-list" class="error-reasons-list"></ul>
+
+      <div class="success-modal-actions">
+        <button type="button" id="try-again-btn" class="card-cta btn-primary">↺ Try Again</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REGISTRATION COMPLETE POPUP MODAL -->
+  <div id="success-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="success-title" hidden>
+    <div class="modal-box text-center">
+      <div class="success-icon-badge">🎉</div>
+      <h3 id="success-title">Registration Complete!</h3>
+      <p id="success-desc" class="modal-desc">You have successfully registered for the organization.</p>
+
+      <div class="success-modal-actions">
+        <button type="button" id="modal-undo-btn" class="btn-secondary-outline undo-action-btn">↺ Undo Registration</button>
+        <button type="button" id="success-close-btn" class="card-cta btn-primary">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPACT FLOATING CHAT WIDGET -->
+  <div class="floating-chat-widget" aria-label="Club & Officer Chat">
+    <div id="floating-chat-panel" class="floating-chat-panel" hidden>
+      <div class="floating-chat-banner">
+        <div class="floating-chat-title-group">
+          <div class="floating-chat-heading-row">
+            <strong>💬 Senayan Club Chat</strong>
+            <span class="online-pill"><span class="online-dot"></span> Online</span>
+          </div>
+          <span id="floating-chat-club-label" class="floating-chat-sub">HIMSISFO Officer</span>
+        </div>
+        <button type="button" id="close-floating-chat" class="floating-close-btn" aria-label="Minimize chat">✕</button>
+      </div>
+
+      <div class="floating-chat-club-row">
+        <label for="floating-club-select">Club:</label>
+        <select id="floating-club-select" class="floating-club-select"></select>
+        <button type="button" id="floating-clear-chat" class="clear-chat-btn" title="Clear chat history for this club">Clear</button>
+      </div>
+
+      <div id="floating-chat-history-list" class="floating-chat-stream" aria-live="polite"></div>
+
+      <div class="quick-prompts-row floating-prompts" data-target="floating">
+        <button type="button" class="prompt-pill" data-prompt="Bagaimana cara daftar dan syarat gabung?">Cara daftar?</button>
+        <button type="button" class="prompt-pill" data-prompt="Kapan jadwal kumpul rutin di Senayan?">Jadwal kumpul?</button>
+        <button type="button" class="prompt-pill" data-prompt="Apakah aktif di sini mendapat poin SAT?">Poin SAT?</button>
+      </div>
+
+      <div class="floating-chat-composer">
+        <input type="text" id="floating-chat-input" placeholder="Tulis pesan..." aria-label="Write a chat message" />
+        <button type="button" id="floating-chat-send" class="btn-primary small-btn">Kirim</button>
+      </div>
+    </div>
+
+    <button type="button" id="toggle-floating-chat" class="floating-chat-fab" aria-expanded="false" aria-controls="floating-chat-panel">
+      <span class="fab-icon" aria-hidden="true">💬</span>
+      <span class="fab-label">Chat</span>
+      <span id="floating-chat-badge" class="floating-chat-badge" hidden>0</span>
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="extras.js"></script>
+</body>
+</html>
