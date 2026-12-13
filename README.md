@@ -106,34 +106,12 @@ The club directory, club details, registration form, chat, student profile and d
 
 ## 📷 Screenshots
 
-**Home (dark mode)**
+<img width="1366" height="820" alt="02-clubs-browse-filters" src="https://github.com/user-attachments/assets/914bfdbf-fddc-4016-bf3a-9f89e5a20d80" />
+<img width="1366" height="820" alt="03-club-det<img width="1366" height="820" alt="04-saved-and-compare" src="https://github.com/user-attachments/assets/12c64038-4f53-4b74-a0e0-c063837b003d" />
+<img width="1366" height="820" alt="05-start-a-club-steps" src="https://github.com/user-attachments/assets/ea336f26-b3d9-4523-82b3-567b9d1e5b6d" />
+<img width="1366" height="820" alt="06-officer-portal" src="https://github.com/user-attachments/assets/4ddd7c2f-2aab-43a2-b4ae-24dbea5bd9f9" />
+<img width="1366" height="820" alt="07-faq" src="https://github.com/user-attachments/assets/a0572787-d291-405a-9e7a-76c530bb249e" />
+<img width="1366" height="820" alt="08-home-light" src="https://github.com/user-attachments/assets/461b0fbc-6f8c-46d2-81d7-975fec0ca517" />
+<img width="1366" height="820" alt="01-home-dark" src="https://github.com/user-attachments/assets/c413c9d9-cbe1-4190-9b04-7201cbd34c25" />
+ails-role-cards" src="https://github.com/user-attachments/assets/3bd554e1-4608-40d7-9201-c05f373c50e7" />
 
-![Home in dark mode](screenshots/01-home-dark.png)
-
-**Clubs with filters**
-
-![Clubs page with search and filters](screenshots/02-clubs-browse-filters.png)
-
-**Club details with role cards**
-
-![Club details with role cards and skills](screenshots/03-club-details-role-cards.png)
-
-**Saved clubs and side-by-side comparison**
-
-![Saved clubs and comparison table](screenshots/04-saved-and-compare.png)
-
-**Start a Club (numbered steps)**
-
-![Start a Club steps](screenshots/05-start-a-club-steps.png)
-
-**Officer Portal**
-
-![Officer Portal](screenshots/06-officer-portal.png)
-
-**FAQ**
-
-![FAQ page](screenshots/07-faq.png)
-
-**Home (light mode)**
-
-![Home in light mode](screenshots/08-home-light.png)
